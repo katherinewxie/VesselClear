@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Overview – VesselClear</title><link rel="stylesheet" href="style.css"></head><body class="index"><nav><b>VesselClear</b><a href="index.html" aria-current=page>Overview</a><a href="viewer.html">Image viewer</a><a href="comparison.html">Comparison with neuTube</a><a href="ko_vs_wt.html">KO against WT</a><a href="software.html">Software</a></nav><main>
+<h1>VesselClear: automatic vessel tracing that leaves hairs out</h1>
+<p class="lead">VesselClear turns a 3D image stack of stained blood vessels into a traced network, with no manual work. It is based on vesselFM, a general vessel model, which we fine-tuned to tell vessels from hairs. We built it for CD31 stacks of mouse skin, where hairs look much like vessels.</p>
+<ul>
+<li><b>It finds 87–92% of the vessel length in the manually corrected neuTube traces</b>, and traces 1.7–3.2 times their total length. In a blinded check of 168 additional pieces, 71% were judged vessels, 20% unsure and 10% false.</li>
+<li><b>It leaves most hairs out.</b> On matched blocks, neuTube's automatic tracing followed 99% of the listed hair length. VesselClear followed 12%.</li>
+<li><b>The RhoJ knockout (KO) samples have fewer vessels than the wild-type (WT) sample</b> in the upper dermis: small vessels 16% lower, medium 48% and wide 92%. With one WT sample, this cannot yet be attributed to RhoJ.</li>
+</ul>
+<figure><div class="four"><div><img loading="lazy" src="img/rhojko2_CD31_1_Position6_image.jpg" alt="Image, KO 2, position 6, slices 15–22" width="512" height="512"><span>Image</span></div><div><img loading="lazy" src="img/rhojko2_CD31_1_Position6_auto.jpg" alt="neuTube, automatic, KO 2, position 6, slices 15–22" width="512" height="512"><span>neuTube, automatic</span></div><div><img loading="lazy" src="img/rhojko2_CD31_1_Position6_manual.jpg" alt="neuTube, manually corrected, KO 2, position 6, slices 15–22" width="512" height="512"><span>neuTube, manually corrected</span></div><div><img loading="lazy" src="img/rhojko2_CD31_1_Position6_vesselclear.jpg" alt="VesselClear, automatic, KO 2, position 6, slices 15–22" width="512" height="512"><span>VesselClear, automatic</span></div></div><figcaption>KO 2, position 6, slices 15–22, 512 × 512 pixels. Blue: traced as vessel. Orange: recognized as hair and left out. <a href='viewer.html#stack=rhojko2_CD31_1_Position6&amp;from=15&amp;to=22&amp;zoom=2'>Open these slices in the image viewer</a></figcaption></figure>
+<p><b><a href="viewer.html">Open the image viewer</a></b> to see the stained images and the traces of all six stacks, slice by slice or in 3D.</p>
+
+<h2>Why a new tracer</h2>
+<ul>
+<li><b>Manual tracing does not scale.</b> The six stacks here had to be traced in neuTube and corrected by hand, and the result still leaves out many deep, wide and faint vessels.</li>
+<li><b>Hairs pass for vessels.</b> They are long, bright and tubular. neuTube's automatic mode often traces both edges of a hair. vesselFM, a general vessel model, marked 97–100% of the listed hairs as vessel in our test.</li>
+<li><b>Skin has vessels of very different widths.</b> A tracer tuned to capillaries draws a wide vessel as two parallel lines.</li>
+<li><b>Hair affects the comparison itself.</b> The KO skin is full of hair and the WT skin has almost none, so traced hairs would count as vessels in one group only.</li>
+</ul>
+
+<h2>Contributions</h2>
+<ol>
+<li><b>A network that knows two classes.</b> We fine-tuned vesselFM to give each voxel a vessel probability and a hair probability. Hairs are recognized and set aside before tracing, not deleted afterwards.</li>
+<li><b>Training on artifacts with a known answer.</b> Real hairs from KO stacks are pasted onto hair-free WT tissue, and bright specks are added. The vessel label stays the same, so the network learns to ignore them without hand labeling.</li>
+<li><b>One tracing pipeline for all vessel sizes.</b> Three image scales, one centerline per vessel, gap joining, radii and loops. Every segment is called vessel, hair or uncertain, and each class is saved.</li>
+<li><b>Validation when no complete reference exists.</b> Tests with synthetic vessels and pasted hairs, repeat tracing on separate slices, and a blinded review with decoys.</li>
+<li><b>A software package.</b> Tracing, checking, measuring, comparing groups and an HTML report, from the command line or Python.</li>
+<li><b>A WT/KO comparison by vessel size and skin depth</b>, with a control that measures how much apparent vessel loss hairs cause on their own.</li>
+</ol>
+
+<h2>How it works</h2>
+<ol>
+<li><b>Normalize</b> brightness slice by slice, without stretching empty deep slices into noise.</li>
+<li><b>Segment</b> with the two-output network at three scales, from capillaries to wide vessels.</li>
+<li><b>Remove hairs:</b> voxels that look more like hair than vessel are taken out before any line is drawn, so few hair edges remain.</li>
+<li><b>Trace</b> one centerline per vessel, measure its radius, and join short gaps where the image supports it. Gaps are never joined along a hair.</li>
+<li><b>Call</b> each segment vessel, hair or uncertain. Short isolated pieces and round, gland-like bodies go to uncertain.</li>
+<li><b>Write</b> the SWC file, the network with loops, and everything that was left out.</li>
+</ol>
+<p>Tracing one stack of about 1024 × 1024 × 100 voxels took 7–9 minutes on our shared server for the traces in this report. Version 0.3.0 traced one of them again in 2.5 minutes, with the same result.</p>
+
+<h2>What to keep in mind</h2>
+<ul>
+<li><b>No expert has reviewed the traces.</b> The blinded visual check was made by an AI, the same one that built the method.</li>
+<li><b>Training labels were automatic.</b> They were built from the first version of the tracer and the corrected neuTube traces, so some errors may carry over. Each stack was traced by a network that had not been trained on it. For WT, that network had seen the other two positions of the same sample.</li>
+<li><b>Faint vessels are missed.</b> On synthetic vessels it found 74% and 71% of the length in two tests, and 86% and 81% of what it traced was correct.</li>
+<li><b>Lengths and radii are in voxels</b>, because the voxel size is not recorded in the files.</li>
+<li><b>The network is for noncommercial research only</b>, because it derives from vesselFM. This also covers the traces.</li>
+</ul>
+
+</main></body></html>

@@ -1,0 +1,40 @@
+<h1>The VesselClear package, version {{version}}</h1>
+<p class="lead">Install it like any Python package. It traces, checks, measures, compares and reports from the command line or from Python.</p>
+<h2>Install</h2>
+<pre>git clone https://github.com/xhxuciedu/VesselClear.git
+pip install ./VesselClear
+vesselclear weights --install /path/to/vesselclear_all.pt</pre>
+<p>The network file (126 MB) is not in the repository. On our server it is <code>models/vesselclear_all.pt</code>. Python 3.10 or later is needed, and a CUDA GPU is recommended.</p>
+<h2>Commands</h2>
+<div class="scroll"><table><tr><th>Command</th><th style="text-align:left">What it does</th></tr>
+<tr><td><code>vesselclear trace skin.tif --output skin.swc</code></td><td style="text-align:left">Traces one stack. Use <code>--output-dir</code> for many.</td></tr>
+<tr><td><code>vesselclear report skin.tif skin.swc</code></td><td style="text-align:left">One HTML page with the stained image and traces, as projections of any slices or in 3D, and measurements.</td></tr>
+<tr><td><code>vesselclear measure skin.tif skin.swc</code></td><td style="text-align:left">Vessel length by size class and depth.</td></tr>
+<tr><td><code>vesselclear check skin.tif skin.swc</code></td><td style="text-align:left">Tests whether the lines follow structures in the image. Needs no labels.</td></tr>
+<tr><td><code>vesselclear compare skin.tif skin.swc other.swc</code></td><td style="text-align:left">Compares two traces of one stack.</td></tr>
+<tr><td><code>vesselclear groups groups.csv --output out.csv</code></td><td style="text-align:left">Compares groups such as WT and KO, averaging within each sample first.</td></tr></table></div>
+<h2>From Python</h2>
+<pre>from vesselclear import trace_stack
+
+result = trace_stack("skin.tif")     # or a [z, y, x] array
+result.save("skin.swc")</pre>
+<h2>What is written</h2>
+<ul>
+<li><b><code>skin.swc</code></b>: the vessels, in standard SWC format for neuTube, Fiji and similar tools.</li>
+<li><b><code>_graph.graphml</code>, <code>_loops.csv</code>, <code>_segments.csv</code></b>: the full network, the loops that SWC cannot hold, and the scores of every segment.</li>
+<li><b><code>_hair.swc</code>, <code>_hairmask.tif</code>, <code>_uncertain.swc</code></b>: what was left out, for checking.</li>
+<li><b><code>_overlay.tif</code>, <code>_summary.json</code></b>: image and traces for Fiji, and a record of the settings and input.</li>
+</ul>
+<h2>New in version 0.3</h2>
+<ul>
+<li>Works outside this repository. Study code is separate and is not installed.</li>
+<li>New commands <code>report</code>, <code>measure</code>, <code>compare</code>, <code>groups</code> and <code>weights</code>, batch tracing, a Python interface, and physical units when the voxel size is given.</li>
+<li>Faster: two causes of long stalls on busy servers and on L40 graphics cards are fixed.</li>
+<li>Picks a GPU that the installed PyTorch can use, and gives plain error messages.</li>
+</ul>
+<p>The tracing method and network are the same as in version 0.2, so earlier traces are still valid.</p>
+<h2>How the package was tested</h2>
+{{tests}}
+<h2>License</h2>
+<p>The network derives from vesselFM and is for noncommercial research only. This also covers traces made with it. A license for the code has not been chosen yet.</p>
+<p>Please cite vesselFM: Wittmann B, Wattenberg Y, Amiranashvili T, Shit S, Menze B. <a href="https://github.com/bwittmann/vesselFM">vesselFM: A Foundation Model for Universal 3D Blood Vessel Segmentation</a>. CVPR 2025, pp. 20874–20884.</p>

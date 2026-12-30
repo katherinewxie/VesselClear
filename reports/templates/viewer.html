@@ -1,0 +1,25 @@
+<h1>Image viewer</h1>
+<p><label>Stack <select id="pick">{{options}}</select></label></p>
+<div id="view"></div>
+{{help}}
+<ul>
+<li><b>The VesselClear trace</b> is "Found by both" and "VesselClear only" together. The manually corrected neuTube trace is "Found by both" and "Corrected neuTube trace only".</li>
+<li><b>The stain is stored at half size</b>, 512 × 512 pixels per slice, and compressed. All measurements in this report used the full images.</li>
+<li><b>"Brighten deep slices"</b> brings every slice to a similar brightness. Do not compare brightness between slices or stacks with it on.</li>
+</ul>
+<script src="viewer.js"></script>
+<script>
+const VC_DATA = {}, VC_STAIN = {}, pick = document.getElementById('pick'), view = vesselViewer(document.getElementById('view'));
+const load = (src, ready) => { const s = document.createElement('script'); s.src = src; s.onload = ready; s.onerror = () => { document.getElementById('view').insertAdjacentHTML('beforebegin', `<p role="alert">Could not load ${src}. Keep the whole html folder together.</p>`); }; document.body.append(s); };
+function open_(id, then) {
+  const stain = () => { if (pick.value === id) view.image(VC_STAIN[id]); };
+  const go = () => { if (pick.value !== id) return; view.show({...VC_DATA[id], image: null}); if (then) then(); if (VC_STAIN[id]) stain(); else load(`data/${id}_stain.js`, stain); };
+  if (VC_DATA[id]) go(); else load(`data/${id}.js`, go);
+}
+function start() {
+  const q = new URLSearchParams(location.hash.slice(1)), id = q.get('stack');
+  if ([...pick.options].some(o => o.value === id)) pick.value = id;
+  open_(pick.value, () => { if (q.has('from')) view.set({mode: q.get('view') || '2d', zoom: +q.get('zoom') || 1, from: +q.get('from'), to: +q.get('to')}); });
+}
+pick.value = 'rhojko2_CD31_1_Position6'; pick.onchange = () => open_(pick.value); window.addEventListener('hashchange', start); start();
+</script>

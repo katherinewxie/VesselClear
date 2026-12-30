@@ -1,0 +1,46 @@
+<h1>Comparison with neuTube</h1>
+<p class="lead">neuTube's automatic mode finds slightly more of the corrected vessels than VesselClear, but it also traces the hairs. VesselClear leaves most hairs out, and traces more vessels than the manually corrected files contain.</p>
+<p>Three traces are compared:</p>
+<ul>
+<li><b>neuTube, automatic:</b> neuTube's own automatic tracing with default settings and no editing. We ran it for this report, using NeuTu 0.9.10, the maintained version of neuTube.</li>
+<li><b>neuTube, manually corrected:</b> the trace files supplied with the images. They started in neuTube and were corrected by a person, so they are not raw neuTube output.</li>
+<li><b>VesselClear, automatic:</b> fine-tuned vesselFM followed by our own tracing, with no editing.</li>
+</ul>
+{{fig_rhojko}}
+{{fig_rhojko2}}
+{{fig_WT4}}
+
+<h2>All three, on the same block of each stack</h2>
+<p>Automatic neuTube tracing would have taken hours on the full stacks, so all three were compared on the central 512 × 512 pixels of slices 1–40.</p>
+{{block}}
+<ul>
+<li><b>Finding vessels: neuTube is slightly ahead.</b> neuTube automatic finds {{auto_found}} of the corrected trace and VesselClear {{vc_found}}. The corrected files started from neuTube, which favors neuTube here. So does tracing more lines of any kind.</li>
+<li><b>Hairs: a clear difference.</b> neuTube automatic follows {{auto_listed}} of the listed hairs, and {{auto_hair}} of its length in KO lies inside hairs. For VesselClear these are {{vc_listed}} and {{vc_hair}}.</li>
+<li><b>The hair share uses VesselClear's own hair map</b>, which favors VesselClear. The listed hairs are independent of it: they were marked by eye on the corrected traces, by an AI, and not confirmed by an expert.</li>
+<li><b>neuTube joins nearly everything into one or a few trees</b>, including separate vessels, so counts of networks cannot be compared.</li>
+</ul>
+
+<h2>Full stacks, against the manually corrected traces</h2>
+{{full}}
+<p class="soft">"Found again" means within 3 voxels. "By chance" is the same score after moving the reference sideways. Listed hairs are not counted as vessels. The corrected traces are incomplete, so a line missing from them is not necessarily an error.</p>
+
+<h2>See the stain and the traces yourself</h2>
+<p>The <a href="viewer.html">image viewer</a> shows every slice of all six stacks next to the traces, as projections of any slices you choose or in 3D.</p>
+
+<h2>Are the additional vessels real?</h2>
+<p>Most of them, yes: {{add_vessel}} were judged vessels, {{add_unsure}} unsure and {{add_false}} false. No complete reference exists, so three separate checks were made.</p>
+<h3>A blinded look at random pieces</h3>
+{{review}}
+<p>Each piece was judged from the image before the answer key was opened. The reviewer was an AI, not an expert. In shallow WT tissue, false pieces mostly ran along round, gland-like bodies.</p>
+<h3>Synthetic vessels with a known answer</h3>
+{{known}}
+<p>Vessels of known position were drawn into real image background that contained hairs. These stacks were also used to choose settings, so the scores are slightly optimistic.</p>
+<h3>Repeat tracing on separate slices</h3>
+{{split}}
+<p>Even and odd slices were traced separately. {{split_lo}}–{{split_hi}} of the additional length was traced both times. This shows that the lines follow real structures. It cannot show that a structure is a vessel.</p>
+
+<h2>Where the manually corrected traces are still better</h2>
+<ul>
+<li>VesselClear misses {{miss_lo}}–{{miss_hi}} of the corrected trace. The synthetic tests suggest that these are mostly faint vessels and vessels inside hairs.</li>
+<li>In the deepest slices of the KO stacks, VesselClear finds much less of the corrected trace: 7–15% below slice 40 in KO 1 position 4, and 28% below slice 50 in KO 2. Few vessels were traced there, so these shares are rough.</li>
+</ul>

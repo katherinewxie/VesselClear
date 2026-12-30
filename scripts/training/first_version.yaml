@@ -1,0 +1,9 @@
+# First version (drift-based hair subtraction). Used to build the training labels.
+normalization: {mode: slice, lo: 1, hi: 99, smooth_z: 3.0, min_contrast: 0.25}
+mask: {threshold: 0.5, weak: 0.35, wide_coarse_threshold: 0.6, wide_medium_threshold: 0.4, wide_medium_support: 0.1, wall_gap: 20, min_object_voxels: 60}
+wide: {r_wide: 8.0, r_max: 24.0, min_elongation: 3.0, min_length: 40.0}
+graph: {spur_base: 8.0, spur_radius_factor: 1.6, loop_len: 26.0, smooth: 1.5}
+gaps: {max_gap: 18.0, max_dz: 5.0, cos_min: 0.5, evidence_mean: 0.22, evidence_min: 0.06}
+calls: {hair_frac: 0.5, hair_removed: 0.2, hair_z: 7.0, hair_removed_strong: 0.55, hair_align: 0.8, min_z: 2.5, min_continuity: 1.2, muscle_coherence: 0.45, muscle_align: 0.9, muscle_z: 4.0}
+min_component_length: 50.0
+swc_step: 3.0

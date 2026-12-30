@@ -1,0 +1,63 @@
+<h1>Fewer vessels in the RhoJ KO samples than in the WT sample</h1>
+<p class="lead">In the upper dermis, small, medium and wide vessels all have less length per tissue volume in KO. The gap is much larger for medium and wide vessels, and hairs do not explain the medium-vessel gap.</p>
+<div class="note"><p><b>There is one WT sample and two KO samples.</b> The medium and wide gaps appear at every image position, but nothing here separates the effect of RhoJ from ordinary differences between mice or from hair-cycle stage. No significance test is given.</p></div>
+
+<h2>Slices 0–20 below the tissue surface</h2>
+<div class="charts">{{dots_new}}</div>
+<p class="soft">VesselClear traces. Vessel length in voxels per million tissue voxels. Each mark is one image position. Black bars are sample means. The vertical scales differ.</p>
+<ul>
+<li><b>Medium vessels: {{ko_medium}} lower in KO.</b> All three KO positions are below all three WT positions.</li>
+<li><b>Wide vessels: {{ko_wide}} lower.</b> They are rare in this layer, so a few vessels decide this number.</li>
+<li><b>Small vessels: {{ko_small}} lower</b>, and {{ko_small_outside_hair}} lower when tissue inside hairs is left out. This is the weakest of the three.</li>
+<li><b>Branch points: {{ko_branch}} fewer.</b> The mean distance from tissue to the nearest vessel is {{ko_distance}} longer.</li>
+</ul>
+<p>The 20-slice layer was chosen by eye as upper dermis. Depth is counted from the local tissue surface, so the same layer is compared in every stack.</p>
+
+<h2>By depth and size</h2>
+{{layers}}
+<p class="soft">KO against WT. * means all three KO positions are on the same side of all three WT positions. Means are taken within each sample first.</p>
+<p>The medium-vessel gap is present in both halves of the upper layer. In slices 20–40 the KO positions overlap with WT for all but wide vessels, so the deeper result is not clear.</p>
+<div class="charts two">{{profiles}}</div>{{key}}
+<p class="soft">Vessel length per million tissue voxels in each slice, averaged over 3 neighboring slices. The vertical scales differ.</p>
+<h3>By vessel radius</h3>
+<p>The gap widens steadily with vessel size: KO is {{gap_2}} lower at a radius of 2–3 voxels, {{gap_3}} at 3–4, {{gap_5}} at 5–6 and {{gap_7}} at 7–8.</p>
+<div class="one">{{radius}}</div>{{key}}
+<p class="soft">Voxels of vessel length per million tissue voxels, in steps of one voxel of radius, on a logarithmic scale. {{hist_note}}</p>
+
+<h2>Could hairs cause the difference?</h2>
+<p>The KO skin is full of hair, and VesselClear misses more vessels inside hairs. To measure that effect, we pasted real KO hairs into two WT stacks and traced them again. The vessels are the same, so any drop comes from the hairs alone.</p>
+{{control}}
+<ul>
+<li><b>Medium vessels: no.</b> Hairs alone changed them by {{ctl_medium}}, against −{{ko_medium}} in the real KO samples.</li>
+<li><b>Small vessels: partly.</b> Hairs alone gave {{ctl_small}}, a large part of the −{{ko_small}} seen.</li>
+<li><b>Wide vessels and branch points: only partly.</b> Hairs alone gave {{ctl_wide}} for wide vessels and {{ctl_branch}} for branch points.</li>
+</ul>
+<p>Pasted hairs do not copy everything a real hair does, such as the shadow it casts on deeper tissue.</p>
+<details><summary>The same control for slices 20–40</summary>{{control_deep}}<p>Here hairs alone can account for the small-vessel and branch-point differences.</p></details>
+
+<h2>Could false lines cause the difference?</h2>
+<p>In this layer, the blinded review judged {{fw}} of the additional WT pieces false, against {{fk}} in KO. That makes WT look denser than it is. This table takes the false share away from the additional lines.</p>
+{{false_adjust}}
+<p class="soft">The worst case uses the ends of the 95% ranges that shrink the gap most. The review did not separate vessel sizes, so the same share is used for all.</p>
+
+<h2>Does the result depend on our choices?</h2>
+{{sensitivity}}
+<p>The direction is the same for every choice, and also in the manually corrected neuTube traces, which were made independently of VesselClear's tracing. The size of the gap does change, most of all for medium vessels, which depend on where the size limits are set.</p>
+<h3>The same measurement on the manually corrected traces</h3>
+<div class="charts">{{dots_manual}}</div>
+
+<h2>All measurements</h2>
+<p class="soft">Lengths and branch points are per million tissue voxels.</p>
+<h3>Slices 0–20</h3>{{table_0_20}}
+<details><summary>Slices 0–10</summary>{{table_0_10}}</details>
+<details><summary>Slices 10–20</summary>{{table_10_20}}</details>
+<details><summary>Slices 20–40</summary>{{table_20_40}}</details>
+<details><summary>Slices 0–20, manually corrected neuTube traces</summary>{{table_manual}}</details>
+
+<h2>What would settle it</h2>
+<ul>
+<li>Several mice per group. The three WT positions come from one sample and count once.</li>
+<li>WT and KO skin at the same hair-cycle stage. Skin vessels change with the hair cycle, and only the KO skin here is full of hair.</li>
+<li>The voxel size, and the same staining and imaging settings for every stack. A radius read from an image also depends on brightness and focus, which were not matched here.</li>
+<li>Someone who knows the tissue to confirm the layer and review a sample of the traces.</li>
+</ul>

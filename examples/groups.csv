@@ -1,0 +1,7 @@
+image,trace,group,sample,name
+../Vessel_samples_C57_WT_KO_3D_neuTube/WT4_cd31_red_3.tif,../results/swc/WT4_cd31_red_3.swc,WT,WT4,WT position 3
+../Vessel_samples_C57_WT_KO_3D_neuTube/WT4_cd31_red_4.tif,../results/swc/WT4_cd31_red_4.swc,WT,WT4,WT position 4
+../Vessel_samples_C57_WT_KO_3D_neuTube/WT4_cd31_red_5.tif,../results/swc/WT4_cd31_red_5.swc,WT,WT4,WT position 5
+../Vessel_samples_C57_WT_KO_3D_neuTube/rhojko_CD31_1_Position1.tif,../results/swc/rhojko_CD31_1_Position1.swc,KO,rhojko,KO 1 position 1
+../Vessel_samples_C57_WT_KO_3D_neuTube/rhojko_CD31_1_Position4.tif,../results/swc/rhojko_CD31_1_Position4.swc,KO,rhojko,KO 1 position 4
+../Vessel_samples_C57_WT_KO_3D_neuTube/rhojko2_CD31_1_Position6.tif,../results/swc/rhojko2_CD31_1_Position6.swc,KO,rhojko2,KO 2 position 6

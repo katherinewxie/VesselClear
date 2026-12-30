@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Run one method on every known-answer stack (pasted hairs, synthetic vessels). usage: scripts/validation/known_answer.sh METHOD GPU [MODELDIR] [CLEAN_SWC]
+set -uo pipefail; cd "$(dirname "$0")/../.."; export OMP_NUM_THREADS=4 CUDA_VISIBLE_DEVICES=$2; mkdir -p outputs/logs; M=$1; D=${3:-models}; P=.venv/bin/python; CL=${4:-outputs/first_version/swc}; C=src/vesselclear/configs/default.yaml; [ $M = v1 ] && C=scripts/training/first_version.yaml
+run() { $P scripts/validation/pasted_hairs.py maps $M $1 $2 $D/vesselclear_$3.pt; }                     # maps one after another (GPU), traces in parallel (CPU)
+run WT4_cd31_red_4 outputs/validation/pasted_hairs f2 && run WT4_cd31_red_3 outputs/validation/pasted_hairs f1 && run phantom outputs/validation/phantom f2 && run phantom outputs/validation/phantom_ko f2 || exit 1
+for q in "WT4_cd31_red_4 outputs/validation/pasted_hairs" "WT4_cd31_red_3 outputs/validation/pasted_hairs" "phantom outputs/validation/phantom" "phantom outputs/validation/phantom_ko"; do read -r n d <<< "$q"; $P scripts/training/trace_stack.py $n $d/$M/swc $d/$M $C > outputs/logs/known_${M}_${n}_$(basename $d).txt 2>&1 & done; wait
+echo "== $M"; $P scripts/validation/pasted_hairs.py score WT4_cd31_red_4 rhojko_CD31_1_Position4 $CL/WT4_cd31_red_4.swc outputs/validation/pasted_hairs/$M/swc/WT4_cd31_red_4.swc; $P scripts/validation/pasted_hairs.py score WT4_cd31_red_3 rhojko2_CD31_1_Position6 $CL/WT4_cd31_red_3.swc outputs/validation/pasted_hairs/$M/swc/WT4_cd31_red_3.swc
+for q in phantom phantom_ko; do $P scripts/validation/synthetic_vessels.py score outputs/validation/$q outputs/validation/$q/$M/swc/phantom.swc; done
